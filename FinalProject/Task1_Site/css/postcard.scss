@@ -1,0 +1,30 @@
+// Compilare:  sass css/postcard.scss css/postcard.css
+$cinnamon: #7b3f00;
+$cream:    #fdf3e7;
+$red:      #c0392b;
+
+body { background: $cream; }
+
+.postcard {
+  max-width: 600px;
+  margin: 40px auto;
+  border: 6px solid $cinnamon;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .postcard-top {
+    background: linear-gradient(135deg, $cinnamon, $red);
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 3rem;
+  }
+
+  .postcard-body {
+    padding: 24px;
+    text-align: center;
+
+    h2 { color: $red; }
+    #msg { font-size: 1.2rem; font-style: italic; }
+  }
+}

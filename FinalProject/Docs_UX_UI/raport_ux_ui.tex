@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\title{UX/UI Report -- Cinnamon Corner Website\\
+\large Multimedia Interaction Technologies -- Group 9}
+\author{M\u{a}d\u{a}lin Cazan, Florin Florea, Costin [Surname]}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose and structure}
+The website compares three CSS frameworks (Tailwind CSS, Bootstrap, W3.CSS) and
+includes a Bootstrap postcard page and a Santa Claus page.
+
+\begin{itemize}
+  \item \texttt{index.html} -- main page (hub)
+  \item \texttt{demo\_tailwind.html}, \texttt{demo\_bootstrap.html}, \texttt{demo\_w3css.html}
+  \item \texttt{postcard.html} -- postcard (Bootstrap + SCSS)
+  \item \texttt{santa.html} -- Santa Claus page (Task 2)
+\end{itemize}
+
+\section{UI analysis}
+
+\subsection{Color palette}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Color & HEX & Use \\
+  \midrule
+  Cinnamon brown & \texttt{\#7B3F00} & navbar, footer \\
+  Cream          & \texttt{\#FDF3E7} & page background \\
+  Red            & \texttt{\#C0392B} & buttons, hero \\
+  Gold           & \texttt{\#D4A017} & hover color \\
+  \bottomrule
+\end{tabular}
+
+\subsection{Fonts}
+Sans-serif (Arial / Helvetica) for good readability on screens.
+% TODO: schimba daca folositi alt font
+
+\subsection{Layout}
+\begin{itemize}
+  \item Logo + navigation menu (top)
+  \item Hero section: impact image, title, subtitle, Call-to-Action button
+  \item Clear sections: live comparison (3 cards), about
+  \item Footer with team names
+\end{itemize}
+
+% \begin{figure}[h]\centering
+%   \includegraphics[width=0.9\textwidth]{img/index.png}
+%   \caption{Main page}
+% \end{figure}
+
+\section{UX analysis}
+\begin{itemize}
+  \item \textbf{Navigation:} simple menu, every page has a link back.
+  \item \textbf{Responsive:} flexbox cards wrap on small screens; media query for mobile.
+  \item \textbf{Visual feedback:} buttons change color and scale on hover; cards lift on hover.
+  \item \textbf{Accessibility:} good contrast (white text on dark brown / red), readable font size.
+  \item \textbf{Audio:} music starts only on user click (browsers block autoplay), Stop button available.
+\end{itemize}
+
+\section{Individual contributions}
+\begin{tabular}{@{}lp{9cm}@{}}
+  \toprule
+  Member & Contribution \\
+  \midrule
+  M\u{a}d\u{a}lin & Main site, audio control, UI analysis, Santa buttons + audio logic \\
+  Florea  & Postcard (Bootstrap + SCSS), UX analysis, Image Map \\
+  Costin  & Images, GIMP animations, final report \\
+  \bottomrule
+\end{tabular}
+
+\end{document}

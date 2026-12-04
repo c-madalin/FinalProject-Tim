@@ -1,0 +1,165 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+
+% ---- stil pentru cod ----
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  language=HTML,
+  backgroundcolor=\color{gray!10}
+}
+
+\title{Tailwind CSS vs.\ Bootstrap vs.\ W3.CSS}
+\subtitle{Comparative Analysis \& Practical Implementation}
+\author{M\u{a}d\u{a}lin Cazan, Florin Florea, Costin [Surname]}
+\institute{Multimedia Interaction Technologies -- Group 9}
+\date{December 2026}
+
+\begin{document}
+
+% ---------- 1. Title ----------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------- 2. Who does what ----------
+\begin{frame}{Who does what?}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Member} & \textbf{Presentation} & \textbf{Task 1} & \textbf{Task 2} \\
+    \midrule
+    M\u{a}d\u{a}lin & Tailwind + comparison & Main site, audio, UI report & Buttons + audio logic \\
+    Florea  & Bootstrap & Postcard (SCSS), UX report & Image Map \\
+    Costin  & W3.CSS + intro & Images, final report & GIMP animations \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------- 3. Intro ----------
+\begin{frame}{Why CSS frameworks?}
+  \begin{itemize}
+    \item Faster development
+    \item Responsive layouts out of the box
+    \item Consistent look across pages
+  \end{itemize}
+  \vspace{4mm}
+  \textbf{Two philosophies:}
+  \begin{itemize}
+    \item \textbf{Component-based:} Bootstrap, W3.CSS
+    \item \textbf{Utility-first:} Tailwind CSS
+  \end{itemize}
+\end{frame}
+
+% ---------- 4. W3.CSS ----------
+\begin{frame}[fragile]{W3.CSS}
+  \begin{itemize}
+    \item Very small, no JavaScript, simple class names
+  \end{itemize}
+\begin{lstlisting}
+<div class="w3-card-4 w3-white w3-center w3-padding-large">
+  <h1>Hello W3.CSS</h1>
+  <button class="w3-button w3-red w3-round">Click me</button>
+</div>
+\end{lstlisting}
+\end{frame}
+
+% ---------- 5. Bootstrap ----------
+\begin{frame}[fragile]{Bootstrap 5}
+  \begin{itemize}
+    \item Most popular, 12-column grid, ready-made components
+  \end{itemize}
+\begin{lstlisting}
+<div class="card shadow text-center">
+  <div class="card-body">
+    <h1 class="card-title">Hello Bootstrap</h1>
+    <button class="btn btn-danger">Click me</button>
+  </div>
+</div>
+\end{lstlisting}
+\end{frame}
+
+% ---------- 6. Tailwind ----------
+\begin{frame}[fragile]{Tailwind CSS}
+  \begin{itemize}
+    \item Utility-first, fully customizable, unused classes removed at build
+  \end{itemize}
+\begin{lstlisting}
+<div class="p-6 bg-white rounded-xl shadow-lg text-center">
+  <h1 class="text-3xl font-bold">Hello Tailwind</h1>
+  <button class="bg-red-600 text-white px-6 py-2 rounded-lg
+                 hover:bg-yellow-500 hover:scale-105 transition">
+    Click me
+  </button>
+</div>
+\end{lstlisting}
+\end{frame}
+
+% ---------- 7. Grid ----------
+\begin{frame}[fragile]{Grid system -- 3 columns}
+\begin{lstlisting}
+<!-- Tailwind -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+<!-- Bootstrap -->
+<div class="row"> <div class="col-12 col-md-4">
+
+<!-- W3.CSS -->
+<div class="w3-row-padding"> <div class="w3-third">
+\end{lstlisting}
+\end{frame}
+
+% ---------- 8. Comparison ----------
+\begin{frame}{Head-to-head comparison}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+     & \textbf{Tailwind} & \textbf{Bootstrap} & \textbf{W3.CSS} \\
+    \midrule
+    Learning curve  & Medium & Easy   & Very easy \\
+    Customization   & Excellent & Good & Limited \\
+    Size            & Small after build & Medium & Small \\
+    JS dependency   & None & Optional (components) & None \\
+    Unique design   & High & Low (``Bootstrap look'') & Low \\
+    Best for        & Custom modern UI & Standard apps / admin & Quick prototypes \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------- 9. Task 1 ----------
+\begin{frame}{Task 1 -- Website \& Postcard}
+  \begin{itemize}
+    \item Main site: navbar, hero, CTA, 3 demo cards, footer
+    \item Background music with Start / Stop buttons
+    \item Postcard page built with Bootstrap + SCSS
+    \item UX/UI report: colors, fonts, layout, responsiveness, hover feedback
+  \end{itemize}
+\end{frame}
+
+% ---------- 10. Task 2 ----------
+\begin{frame}{Task 2 -- Santa Claus website}
+  \begin{itemize}
+    \item 3 styled W3.CSS buttons, each starts a different song
+    \item Animated GIFs made in GIMP (layers): tree, Santa with reindeer
+    \item Image Map with \texttt{<map>} and \texttt{<area>}
+  \end{itemize}
+\end{frame}
+
+% ---------- 11. Conclusions ----------
+\begin{frame}{Conclusions}
+  \begin{itemize}
+    \item \textbf{W3.CSS} -- quick, simple prototypes
+    \item \textbf{Bootstrap} -- standardized apps, many components
+    \item \textbf{Tailwind} -- modern, custom designs
+  \end{itemize}
+  \vspace{1cm}
+  \centering \Large Thank you! Questions?
+\end{frame}
+
+\end{document}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo – Tailwind CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-orange-50">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center bg-amber-900 text-white px-6 py-3">
+    <span class="font-bold text-xl">Tailwind Demo</span>
+    <a href="index.html" class="hover:text-yellow-400">← Back</a>
+  </nav>
+
+  <!-- Hero card -->
+  <div class="max-w-xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg text-center">
+    <h1 class="text-3xl font-bold mb-2">Hello Tailwind</h1>
+    <p class="text-gray-600 mb-4">Utility classes written directly in HTML.</p>
+    <button class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-500 hover:scale-105 transition">
+      Click me
+    </button>
+  </div>
+
+  <!-- Grid: 1 coloana pe mobil, 3 pe ecran mare -->
+  <div class="max-w-4xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 px-4">
+    <div class="bg-white p-4 rounded-lg shadow">Card 1</div>
+    <div class="bg-white p-4 rounded-lg shadow">Card 2</div>
+    <div class="bg-white p-4 rounded-lg shadow">Card 3</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ---------- Culori (paleta Cinnamon) ---------- */
+:root {
+  --cinnamon: #7b3f00;
+  --cream:    #fdf3e7;
+  --red:      #c0392b;
+  --gold:     #d4a017;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--cinnamon);
+}
+.navbar a { color: #fff; text-decoration: none; margin-right: 16px; }
+.navbar a:hover { color: var(--gold); }
+.logo { font-weight: bold; font-size: 1.3rem; }
+
+/* ---------- Butoane (cu efect hover) ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { background: var(--gold); transform: scale(1.08); }
+.btn.small { padding: 6px 12px; font-size: 0.9rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  color: #fff;
+  /* inlocuieste cu o imagine: url("../img/hero.jpg") */
+  background: linear-gradient(135deg, #7b3f00, #c0392b);
+}
+.hero h1 { font-size: 2.4rem; margin: 0 0 10px; }
+.hero p  { font-size: 1.2rem; margin-bottom: 24px; }
+
+/* ---------- Sectiuni + carduri ---------- */
+.section { padding: 50px 24px; text-align: center; }
+.section.alt { background: #f3e0c8; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.card {
+  flex: 1 1 240px;
+  max-width: 320px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-6px); }
+
+/* ---------- Footer ---------- */
+footer { text-align: center; padding: 20px; background: var(--cinnamon); color: #fff; }
+
+/* ---------- Responsive (mobil) ---------- */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.6rem; }
+  .navbar  { justify-content: center; }
+}

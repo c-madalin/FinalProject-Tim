@@ -1,0 +1,30 @@
+/* Generat din postcard.scss (sass css/postcard.scss css/postcard.css) */
+body {
+  background: #fdf3e7;
+}
+
+.postcard {
+  max-width: 600px;
+  margin: 40px auto;
+  border: 6px solid #7b3f00;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.postcard .postcard-top {
+  background: linear-gradient(135deg, #7b3f00, #c0392b);
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 3rem;
+}
+.postcard .postcard-body {
+  padding: 24px;
+  text-align: center;
+}
+.postcard .postcard-body h2 {
+  color: #c0392b;
+}
+.postcard .postcard-body #msg {
+  font-size: 1.2rem;
+  font-style: italic;
+}
