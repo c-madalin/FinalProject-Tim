@@ -7,51 +7,39 @@
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
   <style>
     body { background: #1b2a49; color: #fff; }
-    .panel { display: none; margin-top: 20px; }   /* panourile sunt ascunse la inceput */
-    .panel img { max-width: 100%; }
-    #panel1 img, #panel2 img { width: 600px; }
-    #info { margin-top: 10px; font-size: 1.2rem; min-height: 1.6em; color: #f5c542; }
+    .panel { display: none; margin: 20px auto; }
+    .panel img { display: block; width: 100%; max-width: 600px; margin: 0 auto; }
   </style>
 </head>
 <body>
 
   <header class="w3-container w3-red w3-center w3-padding-large">
     <h1>🎅 Santa Claus Interactive</h1>
-    <p>Press a button – music starts and the content changes!</p>
-    <a class="w3-button w3-white w3-text-red w3-round" href="../Task1_Site/index.html">← Back to Cinnamon Corner</a>
+    <p>Choose a button to show its image and play its music.</p>
+    <a class="w3-button w3-white w3-text-red w3-round" href="../Task1_Site/index.html" target="_blank" rel="noopener">← Back to Cinnamon Corner</a>
   </header>
 
   <div class="w3-container w3-center w3-padding-24">
 
-    <!-- 3 butoane W3.CSS; fiecare porneste o melodie + arata un panou -->
-    <button class="w3-button w3-green  w3-xlarge w3-round w3-margin" onclick="show(1)">🎄 Christmas Tree</button>
-    <button class="w3-button w3-orange w3-xlarge w3-round w3-margin" onclick="show(2)">🦌 Santa's Sleigh</button>
-    <button class="w3-button w3-blue   w3-xlarge w3-round w3-margin" onclick="show(3)">🗺️ Santa's Village</button>
+    <!-- Each button shows its image and plays the matching song. -->
+    <button class="w3-button w3-green  w3-xlarge w3-round w3-margin" onclick="show(1)">🎅 Santa</button>
+    <button class="w3-button w3-orange w3-xlarge w3-round w3-margin" onclick="show(2)">⛄ Snowman</button>
+    <button class="w3-button w3-blue   w3-xlarge w3-round w3-margin" onclick="show(3)">🎄 Christmas Tree</button>
     <button class="w3-button w3-grey   w3-large  w3-round w3-margin" onclick="stopMusic()">■ Stop music</button>
 
-    <!-- Panou 1: GIF animat (brad cu luminite) -->
-    <div id="panel1" class="panel">
-      <h2>The Christmas Tree</h2>
-      <img src="img/tree.gif" alt="Animated Christmas tree (tree.gif – made in GIMP)">
-    </div>
-
-    <!-- Panou 2: GIF animat (Mos Craciun cu reni + ninsoare) -->
-    <div id="panel2" class="panel">
-      <h2>Santa's Sleigh</h2>
-      <img src="img/sleigh.gif" alt="Animated Santa with reindeer (sleigh.gif – made in GIMP)">
-    </div>
-
-    <!-- Panou 3: Image Map cu <map> si <area> -->
-    <div id="panel3" class="panel">
-      <h2>Santa's Village – click on things!</h2>
-      <img src="img/santa_map.gif" usemap="#santamap" width="800" height="500" alt="Santa's village">
-      <map name="santamap">
-        <area shape="rect"   coords="60,170,320,420"  alt="House"  href="#" onclick="info('Santa\'s workshop: toys are made here!'); return false;">
-        <area shape="poly"   coords="600,150,500,380,700,380" alt="Tree" href="#" onclick="info(' The biggest Christmas tree in the village.'); return false;">
-        <area shape="circle" coords="700,70,40"       alt="Moon"   href="#" onclick="info(' The moon guides Santa at night.'); return false;">
-        <area shape="rect"   coords="330,370,470,430" alt="Sleigh" href="#" onclick="info(' The sleigh is ready for tonight!'); return false;">
-      </map>
-      <div id="info">Click on the house, the tree, the moon or the sleigh.</div>
+    <div>
+      <div id="panel1" class="panel">
+        <h2>Santa</h2>
+        <img src="img/santa.gif" alt="Animated Santa">
+      </div>
+      <div id="panel2" class="panel">
+        <h2>Snowman</h2>
+        <img src="img/snowman.gif" alt="Animated snowman">
+      </div>
+      <div id="panel3" class="panel">
+        <h2>Christmas Tree</h2>
+        <img src="img/tree.gif" alt="Animated Christmas tree">
+      </div>
     </div>
 
   </div>
@@ -64,21 +52,17 @@
     var player = document.getElementById("player");
 
     function show(n) {
-      // ascundem toate panourile, apoi aratam doar pe cel ales
       for (var i = 1; i <= 3; i++) {
         document.getElementById("panel" + i).style.display = "none";
       }
       document.getElementById("panel" + n).style.display = "block";
 
-      // oprim melodia veche si pornim una noua
       player.pause();
       player.src = songs[n];
       player.play();
     }
 
     function stopMusic() { player.pause(); }
-
-    function info(text) { document.getElementById("info").textContent = text; }
   </script>
 </body>
 </html>
