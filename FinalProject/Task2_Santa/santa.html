@@ -8,23 +8,25 @@
   <style>
     body { background: #1b2a49; color: #fff; }
     .panel { display: none; margin: 20px auto; }
-    .panel img { display: block; width: 100%; max-width: 600px; margin: 0 auto; }
+    .panel img { display: block; width: 100%; max-width: 800px; margin: 0 auto; }
+    #mapInfo { margin-top: 10px; font-size: 1.2rem; min-height: 1.6em; color: #f5c542; }
   </style>
 </head>
 <body>
 
   <header class="w3-container w3-red w3-center w3-padding-large">
     <h1>🎅 Santa Claus Interactive</h1>
-    <p>Choose a button to show its image and play its music.</p>
+    <p>Choose a scene to display. The GIF buttons also play music.</p>
     <a class="w3-button w3-white w3-text-red w3-round" href="../Task1_Site/index.html" target="_blank" rel="noopener">← Back to Cinnamon Corner</a>
   </header>
 
   <div class="w3-container w3-center w3-padding-24">
 
-    <!-- Each button shows its image and plays the matching song. -->
+    <!-- The GIF buttons play matching songs; the map button shows clickable areas. -->
     <button class="w3-button w3-green  w3-xlarge w3-round w3-margin" onclick="show(1)">🎅 Santa</button>
     <button class="w3-button w3-orange w3-xlarge w3-round w3-margin" onclick="show(2)">⛄ Snowman</button>
     <button class="w3-button w3-blue   w3-xlarge w3-round w3-margin" onclick="show(3)">🎄 Christmas Tree</button>
+    <button class="w3-button w3-purple w3-xlarge w3-round w3-margin" onclick="show(4)">🗺️ Santa's Village Map</button>
     <button class="w3-button w3-grey   w3-large  w3-round w3-margin" onclick="stopMusic()">■ Stop music</button>
 
     <div>
@@ -40,6 +42,17 @@
         <h2>Christmas Tree</h2>
         <img src="img/tree.gif" alt="Animated Christmas tree">
       </div>
+      <div id="panel4" class="panel">
+        <h2>Santa's Village – click on things!</h2>
+        <img src="img/santa_map.gif" usemap="#santamap" width="800" height="500" alt="Santa's village with a house, tree, moon, and sleigh">
+        <map name="santamap">
+          <area shape="rect" coords="60,170,320,420" data-coords="60,170,320,420" alt="House" href="#" onclick="info('Santa workshop: toys are made here!'); return false;">
+          <area shape="poly" coords="600,150,500,380,700,380" data-coords="600,150,500,380,700,380" alt="Tree" href="#" onclick="info('The biggest Christmas tree in the village.'); return false;">
+          <area shape="circle" coords="700,70,40" data-coords="700,70,40" alt="Moon" href="#" onclick="info('The moon guides Santa at night.'); return false;">
+          <area shape="rect" coords="330,370,470,430" data-coords="330,370,470,430" alt="Sleigh" href="#" onclick="info('The sleigh is ready for tonight!'); return false;">
+        </map>
+        <div id="mapInfo">Click on the house, tree, moon, or sleigh.</div>
+      </div>
     </div>
 
   </div>
@@ -50,19 +63,41 @@
   <script>
     var songs = { 1: "audio/song1.mp3", 2: "audio/song2.mp3", 3: "audio/song3.mp3" };
     var player = document.getElementById("player");
+    var mapImage = document.querySelector('img[usemap="#santamap"]');
+    var mapAreas = document.querySelectorAll('map[name="santamap"] area');
 
     function show(n) {
-      for (var i = 1; i <= 3; i++) {
+      for (var i = 1; i <= 4; i++) {
         document.getElementById("panel" + i).style.display = "none";
       }
       document.getElementById("panel" + n).style.display = "block";
+      if (n === 4) resizeMapAreas();
 
       player.pause();
-      player.src = songs[n];
-      player.play();
+      if (songs[n]) {
+        player.src = songs[n];
+        player.play();
+      }
     }
 
     function stopMusic() { player.pause(); }
+
+    function info(text) { document.getElementById("mapInfo").textContent = text; }
+
+    function resizeMapAreas() {
+      if (!mapImage.naturalWidth || !mapImage.clientWidth) return;
+      var scale = mapImage.clientWidth / mapImage.naturalWidth;
+
+      for (var i = 0; i < mapAreas.length; i++) {
+        var coords = mapAreas[i].getAttribute("data-coords").split(",");
+        for (var j = 0; j < coords.length; j++) {
+          coords[j] = Math.round(Number(coords[j]) * scale);
+        }
+        mapAreas[i].coords = coords.join(",");
+      }
+    }
+
+    window.addEventListener("resize", resizeMapAreas);
   </script>
 </body>
 </html>
