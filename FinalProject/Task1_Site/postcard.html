@@ -9,31 +9,33 @@
 </head>
 <body>
 
-  <div class="container">
-    <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">← Back to site</a>
+  <main class="container postcard-page">
+    <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm back-link">← Back to site</a>
 
     <!-- Felicitarea -->
-    <div class="postcard card shadow">
+    <section class="postcard card shadow" aria-label="Holiday postcard preview">
       <div class="postcard-top">🎄 ❄️ 🎁</div>
       <div class="postcard-body">
         <h2 id="title">Merry Christmas!</h2>
         <p id="msg">Wishing you a warm and happy holiday season.</p>
         <p class="text-muted">From: <span id="from">Group 9</span></p>
       </div>
-    </div>
+    </section>
 
     <!-- Formular de personalizare -->
-    <div class="card p-3 mx-auto mb-5" style="max-width: 600px;">
-      <h5>Personalize it</h5>
-      <div class="mb-2">
-        <input id="inName" class="form-control" placeholder="Your name">
+    <section class="card personalize-card p-3 mx-auto mb-5" aria-labelledby="personalize-title">
+      <h5 id="personalize-title">Personalize it</h5>
+      <div class="mb-3">
+        <label class="form-label visually-hidden" for="inName">Your name</label>
+        <input id="inName" class="form-control" placeholder="Your name" autocomplete="name">
       </div>
-      <div class="mb-2">
+      <div class="mb-3">
+        <label class="form-label visually-hidden" for="inMsg">Your message</label>
         <input id="inMsg" class="form-control" placeholder="Your message">
       </div>
-      <button class="btn btn-danger" onclick="updateCard()">Update postcard</button>
-    </div>
-  </div>
+      <button class="btn btn-danger w-100" type="button" onclick="updateCard()">Update postcard</button>
+    </section>
+  </main>
 
   <script>
     function updateCard() {

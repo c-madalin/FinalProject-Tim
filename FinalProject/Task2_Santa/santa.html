@@ -7,27 +7,39 @@
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
   <style>
     body { background: #1b2a49; color: #fff; }
-    .panel { display: none; margin: 20px auto; }
-    .panel img { display: block; width: 100%; max-width: 800px; margin: 0 auto; }
+    .scene-header { background: linear-gradient(135deg, #7b3f00, #c0392b) !important; }
+    .scene-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .scene-controls .w3-button { margin: 4px !important; }
+    .panel { display: none; width: 100%; max-width: 860px; margin: 20px auto; }
+    .panel img { display: block; width: 100%; height: auto; max-width: 800px; margin: 0 auto; border-radius: 10px; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22); }
     #mapInfo { margin-top: 10px; font-size: 1.2rem; min-height: 1.6em; color: #f5c542; }
+    @media (max-width: 600px) {
+      .scene-header h1 { font-size: 1.75rem; }
+      .scene-header p { font-size: 0.95rem; }
+      .scene-controls .w3-button { width: calc(50% - 8px); font-size: 1rem; }
+      .panel h2 { font-size: 1.35rem; }
+      #mapInfo { font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
 
-  <header class="w3-container w3-red w3-center w3-padding-large">
+  <header class="w3-container w3-red w3-center w3-padding-large scene-header">
     <h1>🎅 Santa Claus Interactive</h1>
     <p>Choose a scene to display. The GIF buttons also play music.</p>
     <a class="w3-button w3-white w3-text-red w3-round" href="../Task1_Site/index.html" target="_blank" rel="noopener">← Back to Cinnamon Corner</a>
   </header>
 
-  <div class="w3-container w3-center w3-padding-24">
+  <main class="w3-container w3-center w3-padding-24">
 
     <!-- The GIF buttons play matching songs; the map button shows clickable areas. -->
+    <div class="scene-controls" aria-label="Scene controls">
     <button class="w3-button w3-green  w3-xlarge w3-round w3-margin" onclick="show(1)">🎅 Santa</button>
     <button class="w3-button w3-orange w3-xlarge w3-round w3-margin" onclick="show(2)">⛄ Snowman</button>
     <button class="w3-button w3-blue   w3-xlarge w3-round w3-margin" onclick="show(3)">🎄 Christmas Tree</button>
     <button class="w3-button w3-purple w3-xlarge w3-round w3-margin" onclick="show(4)">🗺️ Santa's Village Map</button>
     <button class="w3-button w3-grey   w3-large  w3-round w3-margin" onclick="stopMusic()">■ Stop music</button>
+    </div>
 
     <div>
       <div id="panel1" class="panel">
@@ -37,7 +49,7 @@
       <div id="panel2" class="panel">
         <h2>Snowman</h2>
         <img src="img/snowman.gif" alt="Animated snowman">
-      </div>
+      </main>
       <div id="panel3" class="panel">
         <h2>Christmas Tree</h2>
         <img src="img/tree.gif" alt="Animated Christmas tree">
