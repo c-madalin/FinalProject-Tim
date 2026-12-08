@@ -17,39 +17,45 @@
 
 \section{Purpose and structure}
 The website compares three CSS frameworks (Tailwind CSS, Bootstrap, W3.CSS) and
-includes a Bootstrap postcard page and a Santa Claus page.
+includes a Bootstrap postcard page and an interactive Santa Claus page.
 
 \begin{itemize}
   \item \texttt{index.html} -- main page (hub)
-  \item \texttt{demo\_tailwind.html}, \texttt{demo\_bootstrap.html}, \texttt{demo\_w3css.html}
-  \item \texttt{postcard.html} -- postcard (Bootstrap + SCSS)
-  \item \texttt{santa.html} -- Santa Claus page (Task 2)
+  \item \texttt{demo\_tailwind.html}, \texttt{demo\_bootstrap.html},
+        \texttt{demo\_w3css.html} -- short framework-specific card examples
+  \item \texttt{postcard.html} -- editable holiday postcard (Bootstrap + SCSS)
+  \item \texttt{santa.html} -- three animated GIF scenes and a clickable village image map (Task 2)
 \end{itemize}
 
 \section{UI analysis}
 
 \subsection{Color palette}
+The main page uses a warm cinnamon palette:
 \begin{tabular}{@{}lll@{}}
   \toprule
   Color & HEX & Use \\
   \midrule
   Cinnamon brown & \texttt{\#7B3F00} & navbar, footer \\
   Cream          & \texttt{\#FDF3E7} & page background \\
-  Red            & \texttt{\#C0392B} & buttons, hero \\
+  Red            & \texttt{\#C0392B} & buttons, hero gradient \\
   Gold           & \texttt{\#D4A017} & hover color \\
   \bottomrule
 \end{tabular}
 
 \subsection{Fonts}
-Sans-serif (Arial / Helvetica) for good readability on screens.
-% TODO: schimba daca folositi alt font
+The main page uses Arial with Helvetica as a fallback. The framework demos use
+their framework-provided font styles.
 
 \subsection{Layout}
 \begin{itemize}
-  \item Logo + navigation menu (top)
-  \item Hero section: impact image, title, subtitle, Call-to-Action button
-  \item Clear sections: live comparison (3 cards), about
-  \item Footer with team names
+  \item Header with logo, navigation, and background-music controls
+  \item Centered hero with a cinnamon-to-red gradient, title, subtitle, and call-to-action
+  \item Three comparison cards linking to the Tailwind, Bootstrap, and W3.CSS demos
+  \item About section, postcard link, and footer with team names
+  \item Demo cards illustrate Tailwind utility classes, Bootstrap card components and grid,
+        and W3.CSS card and panel styles
+  \item Santa page has buttons for Santa, Snowman, Christmas Tree, and a village map;
+        only the selected scene is displayed
 \end{itemize}
 
 % \begin{figure}[h]\centering
@@ -59,11 +65,17 @@ Sans-serif (Arial / Helvetica) for good readability on screens.
 
 \section{UX analysis}
 \begin{itemize}
-  \item \textbf{Navigation:} simple menu, every page has a link back.
-  \item \textbf{Responsive:} flexbox cards wrap on small screens; media query for mobile.
-  \item \textbf{Visual feedback:} buttons change color and scale on hover; cards lift on hover.
-  \item \textbf{Accessibility:} good contrast (white text on dark brown / red), readable font size.
-  \item \textbf{Audio:} music starts only on user click (browsers block autoplay), Stop button available.
+  \item \textbf{Navigation:} the main menu links to the postcard and Santa page;
+        each secondary page has a link back to the main page.
+  \item \textbf{Responsive:} the main page's flexbox cards wrap on small screens;
+        framework demos use responsive grids.
+  \item \textbf{Visual feedback:} main-page buttons change color and scale on hover,
+        and comparison cards lift on hover.
+  \item \textbf{Accessibility:} text uses contrasting foreground and background colors;
+        Santa images have alternative text and map areas have descriptive labels.
+  \item \textbf{Audio:} main-page music starts on click and can be stopped. The three
+        GIF buttons on the Santa page select a song; its Stop button pauses playback.
+        Selecting the map pauses any playing song.
 \end{itemize}
 
 \section{Individual contributions}
@@ -71,9 +83,9 @@ Sans-serif (Arial / Helvetica) for good readability on screens.
   \toprule
   Member & Contribution \\
   \midrule
-  M\u{a}d\u{a}lin & Main site, audio control, UI analysis, Santa buttons + audio logic \\
-  Alex Florea & Postcard (Bootstrap + SCSS), UX analysis, Image Map \\
-  Costin Ghiujan & Images, GIMP animations, final report \\
+  M\u{a}d\u{a}lin & Main site, Tailwind demo, background audio, Santa buttons + audio logic \\
+  Alex Florea & Postcard (Bootstrap + SCSS), UX analysis, Santa image map \\
+  Costin Ghiujan & W3.CSS demo, Santa images and GIMP animations, final report \\
   \bottomrule
 \end{tabular}
 
