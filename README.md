@@ -1,39 +1,43 @@
 # TIM Final Project – Group 9
 
-```
+This project compares Bootstrap, Tailwind CSS, and W3.CSS through a small interactive website.
+
+## Project Structure
+
+```text
 FinalProject/
-├── Task1_Site/      index.html, postcard.html (Bootstrap+SCSS), 3 demo-uri
-├── Task2_Santa/     santa.html (3 butoane W3.CSS, audio, GIF-uri, Image Map)
-├── Docs_UX_UI/      raport UX/UI (de scris)
-└── Group9_PPT/      prezentare Beamer (de facut)
+├── Task1_Site/      Main website, framework demos, and postcard
+├── Task2_Santa/     Interactive Santa page, GIFs, audio, and Image Map
+├── Docs_UX_UI/      UX/UI report
+└── Group9_PPT/      Beamer presentation
 ```
 
-## Cine a facut ce
+## Team Contributions
 
-| Membru | Contributii |
+| Member | Contributions |
 |---|---|
-| Madalin Cazan | Main site, audio control, Santa buttons and audio logic |
-| Alex Florea | Postcard (Bootstrap + SCSS), UX analysis, Image Map |
-| Costin Ghiujan | Images, GIMP animations, final report |
+| Mădălin Cazan | Main site, Tailwind demo, background audio, Santa controls and audio logic |
+| Alex Florea | Bootstrap postcard, SCSS, UX analysis, and Santa Image Map |
+| Costin Ghiujan | W3.CSS demo, GIMP images and animations, and final report |
 
-## Ce lipseste (fisiere pe care trebuie sa le adaugi tu / echipa)
+## Run the Project
 
-| Fisier | Cine | Observatii |
-|---|---|---|
-| `Task1_Site/audio/background.mp3` | Madalin | orice melodie de fundal |
-| `Task2_Santa/audio/song1.mp3`, `song2.mp3`, `song3.mp3` | Madalin | 3 colinde diferite |
-| `Task2_Santa/img/tree.gif` | Costin Ghiujan | brad cu luminite, animat din layere GIMP |
-| `Task2_Santa/img/sleigh.gif` | Costin Ghiujan | Mos Craciun + reni (+ fulgi) |
-| `.xcf` din GIMP | Costin Ghiujan | pune-le in arhiva ca dovada |
+Open `FinalProject/Task1_Site/index.html` directly in a browser.
 
-`img/santa_map.svg` e doar un placeholder pentru Image Map – poate fi inlocuit cu o poza reala
-(ajusteaza atunci `coords` din `<area>`).
+The Bootstrap, Tailwind, and W3.CSS demo pages use CDN resources, so an internet connection is required for them.
 
-## Rulare
-Deschide `Task1_Site/index.html` in browser (merge direct, fara server).
-Demo-urile Tailwind/Bootstrap/W3.CSS folosesc CDN -> au nevoie de internet.
+## Main Features
 
-SCSS (optional, `postcard.css` e deja generat):
-```
-sass Task1_Site/css/postcard.scss Task1_Site/css/postcard.css
+- Responsive main website and three CSS framework demos
+- Personalized holiday postcard using Bootstrap and SCSS
+- Animated Santa, Snowman, and Christmas Tree scenes
+- Three MP3 tracks and a clickable Santa village Image Map
+- GIMP GIF animations and XCF source files
+
+## Optional: Compile SCSS
+
+`postcard.css` is already generated. To regenerate it:
+
+```powershell
+sass FinalProject/Task1_Site/css/postcard.scss FinalProject/Task1_Site/css/postcard.css
 ```

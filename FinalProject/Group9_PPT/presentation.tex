@@ -1,165 +1,287 @@
 \documentclass[aspectratio=169,11pt]{beamer}
+
 \usetheme{Madrid}
-\usecolortheme{beaver}
-\usepackage[utf8]{inputenc}
+\usecolortheme{default}
 \usepackage[T1]{fontenc}
+\usepackage{xcolor}
 \usepackage{listings}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
 
-% ---- stil pentru cod ----
-\lstset{
-  basicstyle=\ttfamily\scriptsize,
-  breaklines=true,
-  frame=single,
+% Paleta de culori (tema Craciun / Iarna)
+\definecolor{Cinnamon}{HTML}{7B3F00}
+\definecolor{DarkCinnamon}{HTML}{4E2700}
+\definecolor{Cream}{HTML}{FDF3E7}
+\definecolor{WarmRed}{HTML}{C0392B}
+\definecolor{GoldAccent}{HTML}{D4AC0D}
+\definecolor{Ink}{HTML}{2C2C2C}
+
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Cinnamon}
+\setbeamercolor{title}{fg=white,bg=Cinnamon}
+\setbeamercolor{titlelike}{fg=white,bg=Cinnamon}
+\setbeamercolor{subtitle}{fg=Cream}
+\setbeamercolor{frametitle}{fg=white,bg=Cinnamon}
+\setbeamercolor{palette primary}{fg=white,bg=Cinnamon}
+\setbeamercolor{palette secondary}{fg=white,bg=WarmRed}
+\setbeamercolor{palette tertiary}{fg=white,bg=DarkCinnamon}
+\setbeamercolor{palette quaternary}{fg=white,bg=Cinnamon}
+\setbeamercolor{itemize item}{fg=WarmRed}
+\setbeamercolor{itemize subitem}{fg=Cinnamon}
+
+% Stil pentru blocuri (cutii informative)
+\setbeamercolor{block title}{fg=white,bg=Cinnamon}
+\setbeamercolor{block body}{fg=Ink,bg=Cream}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\lstdefinestyle{code}{
   language=HTML,
-  backgroundcolor=\color{gray!10}
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{Cream},
+  frame=single,
+  rulecolor=\color{Cinnamon!30},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
 }
 
 \title{Tailwind CSS vs.\ Bootstrap vs.\ W3.CSS}
-\subtitle{Comparative Analysis \& Practical Implementation}
-\author{M\u{a}d\u{a}lin Cazan, Alex Florea, Costin Ghiujan}
+\subtitle{A practical comparison of three CSS frameworks}
+\author{Cazan M\u{a}d\u{a}lin Cristian \and Florea Alexandru Florentin \and Ghiujan Costin Daniel}
 \institute{Multimedia Interaction Technologies -- Group 9}
 \date{December 2026}
 
 \begin{document}
 
-% ---------- 1. Title ----------
-\begin{frame}
+% 1. Title
+\begin{frame}[plain]
   \titlepage
 \end{frame}
 
-% ---------- 2. Who does what ----------
-\begin{frame}{Who does what?}
-  \small
-  \begin{tabular}{@{}llll@{}}
-    \toprule
-    \textbf{Member} & \textbf{Presentation} & \textbf{Task 1} & \textbf{Task 2} \\
-    \midrule
-    M\u{a}d\u{a}lin & Tailwind + comparison & Main site, audio, UI report & Buttons + audio logic \\
-    Alex Florea & Bootstrap & Postcard (SCSS), UX report & Image Map \\
-    Costin Ghiujan & W3.CSS + intro & Images, final report & GIMP animations \\
-    \bottomrule
-  \end{tabular}
+% 2. Overview
+\begin{frame}{Three frameworks, three philosophies}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+      \begin{block}{Tailwind CSS}
+        \textbf{Utility-first}\\[4pt]
+        Low-level utility classes compose custom designs directly inside HTML markup.
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{Bootstrap 5}
+        \textbf{Component-based}\\[4pt]
+        Pre-styled UI components and a 12-column grid provide rapid, consistent structure.
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{W3.CSS}
+        \textbf{Lightweight \& simple}\\[4pt]
+        Semantic, easy-to-read classes style common elements with zero dependencies.
+      \end{block}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \large All three support \textbf{responsive web design}, but differ in abstraction level and control.
+  \end{center}
 \end{frame}
 
-% ---------- 3. Intro ----------
-\begin{frame}{Why CSS frameworks?}
-  \begin{itemize}
-    \item Faster development
-    \item Responsive layouts out of the box
-    \item Consistent look across pages
-  \end{itemize}
-  \vspace{4mm}
-  \textbf{Two philosophies:}
-  \begin{itemize}
-    \item \textbf{Component-based:} Bootstrap, W3.CSS
-    \item \textbf{Utility-first:} Tailwind CSS
-  \end{itemize}
-\end{frame}
-
-% ---------- 4. W3.CSS ----------
+% 3. W3.CSS
 \begin{frame}[fragile]{W3.CSS}
-  \begin{itemize}
-    \item Very small, no JavaScript, simple class names
-  \end{itemize}
-\begin{lstlisting}
-<div class="w3-card-4 w3-white w3-center w3-padding-large">
-  <h1>Hello W3.CSS</h1>
-  <button class="w3-button w3-red w3-round">Click me</button>
-</div>
-\end{lstlisting}
-\end{frame}
-
-% ---------- 5. Bootstrap ----------
-\begin{frame}[fragile]{Bootstrap 5}
-  \begin{itemize}
-    \item Most popular, 12-column grid, ready-made components
-  \end{itemize}
-\begin{lstlisting}
-<div class="card shadow text-center">
-  <div class="card-body">
-    <h1 class="card-title">Hello Bootstrap</h1>
-    <button class="btn btn-danger">Click me</button>
-  </div>
-</div>
-\end{lstlisting}
-\end{frame}
-
-% ---------- 6. Tailwind ----------
-\begin{frame}[fragile]{Tailwind CSS}
-  \begin{itemize}
-    \item Utility-first, fully customizable, unused classes removed at build
-  \end{itemize}
-\begin{lstlisting}
-<div class="p-6 bg-white rounded-xl shadow-lg text-center">
-  <h1 class="text-3xl font-bold">Hello Tailwind</h1>
-  <button class="bg-red-600 text-white px-6 py-2 rounded-lg
-                 hover:bg-yellow-500 hover:scale-105 transition">
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{itemize}
+        \item Very lightweight ($\approx 23\text{ KB}$) and fast to learn
+        \item Built-in classes for cards, buttons, panels, and grids
+        \item Pure CSS: requires \textbf{no JavaScript} or build tools
+        \item Limited customization without overriding rules
+      \end{itemize}
+    \column{0.45\textwidth}
+      \begin{lstlisting}[style=code]
+<div class="w3-card-4 w3-white w3-padding">
+  <h3>Holiday Card</h3>
+  <button class="w3-button w3-red">
     Click me
   </button>
 </div>
-\end{lstlisting}
+      \end{lstlisting}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \color{Cinnamon}\textbf{Best for:} small static pages, rapid prototypes, and learning.
+  \end{center}
 \end{frame}
 
-% ---------- 7. Grid ----------
-\begin{frame}[fragile]{Grid system -- 3 columns}
-\begin{lstlisting}
-<!-- Tailwind -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-<!-- Bootstrap -->
-<div class="row"> <div class="col-12 col-md-4">
-
-<!-- W3.CSS -->
-<div class="w3-row-padding"> <div class="w3-third">
-\end{lstlisting}
+% 4. Bootstrap
+\begin{frame}[fragile]{Bootstrap 5}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{itemize}
+        \item Rich library of pre-built components and a 12-column flexbox grid
+        \item Standardized breakpoint system (\texttt{sm}, \texttt{md}, \texttt{lg}, \texttt{xl})
+        \item Requires Bootstrap JS bundle for interactive widgets (modals, dropdowns)
+        \item Customizable via \textbf{SCSS variables}
+      \end{itemize}
+    \column{0.45\textwidth}
+      \begin{lstlisting}[style=code]
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Bootstrap</h5>
+    <a class="btn btn-danger">Open</a>
+  </div>
+</div>
+      \end{lstlisting}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \color{Cinnamon}\textbf{Best for:} consistent, standardized interfaces built quickly.
+  \end{center}
 \end{frame}
 
-% ---------- 8. Comparison ----------
-\begin{frame}{Head-to-head comparison}
+% 5. Tailwind
+\begin{frame}[fragile]{Tailwind CSS}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{itemize}
+        \item \textbf{Utility-first:} single-purpose classes map directly to CSS properties
+        \item Inline responsive prefixes (\texttt{md:}, \texttt{lg:}) and state variants (\texttt{hover:})
+        \item Maximum design freedom without fighting default component styles
+        \item Trade-off: verbose HTML class lists
+      \end{itemize}
+    \column{0.45\textwidth}
+      \begin{lstlisting}[style=code]
+<div class="p-6 bg-white rounded-xl shadow-lg">
+  <h2 class="text-2xl font-bold text-amber-900">
+    Hello Tailwind
+  </h2>
+</div>
+      \end{lstlisting}
+      \vspace{1mm}
+      \scriptsize \textit{Loaded via Play CDN in our project demo.}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \color{Cinnamon}\textbf{Best for:} bespoke designs and fine-grained visual control.
+  \end{center}
+\end{frame}
+
+% 6. Comparison
+\begin{frame}{Framework comparison}
   \small
-  \begin{tabular}{@{}llll@{}}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{0.20\textwidth}XXX}
     \toprule
-     & \textbf{Tailwind} & \textbf{Bootstrap} & \textbf{W3.CSS} \\
+    & \textbf{Tailwind CSS} & \textbf{Bootstrap 5} & \textbf{W3.CSS} \\
     \midrule
-    Learning curve  & Medium & Easy   & Very easy \\
-    Customization   & Excellent & Good & Limited \\
-    Size            & Small after build & Medium & Small \\
-    JS dependency   & None & Optional (components) & None \\
-    Unique design   & High & Low (``Bootstrap look'') & Low \\
-    Best for        & Custom modern UI & Standard apps / admin & Quick prototypes \\
+    Philosophy & Utility-first & Component \& grid & Simple class styling \\
+    Pre-built UI & None (compose from utilities) & Extensive component library & Basic UI elements \\
+    Customization & Very high & High (via SCSS) & Low to moderate \\
+    JavaScript & None (CSS only) & Required for interactive UI & None (CSS only) \\
+    Learning curve & Moderate & Low to moderate & Very low \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
+  \vfill
+  \centering\color{Cinnamon}\textbf{Choice depends on project scope: speed of assembly vs.\ visual uniqueness.}
 \end{frame}
 
-% ---------- 9. Task 1 ----------
-\begin{frame}{Task 1 -- Website \& Postcard}
-  \begin{itemize}
-    \item Main site: navbar, hero, CTA, 3 demo cards, footer
-    \item Background music with Start / Stop buttons
-    \item Postcard page built with Bootstrap + SCSS
-    \item UX/UI report: colors, fonts, layout, responsiveness, hover feedback
-  \end{itemize}
+% 7. Responsive design
+\begin{frame}[fragile]{Responsive grid implementation}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}
+      \textbf{\color{Cinnamon}Tailwind CSS}
+      \begin{lstlisting}[style=code]
+<div class="grid grid-cols-1
+     md:grid-cols-3 gap-4">
+  <div>Card 1</div>
+  ...
+</div>
+      \end{lstlisting}
+    \column{0.32\textwidth}
+      \textbf{\color{Cinnamon}Bootstrap 5}
+      \begin{lstlisting}[style=code]
+<div class="row g-3">
+  <div class="col-12 col-md-4">
+    Card 1
+  </div>
+</div>
+      \end{lstlisting}
+    \column{0.32\textwidth}
+      \textbf{\color{Cinnamon}W3.CSS}
+      \begin{lstlisting}[style=code]
+<div class="w3-row-padding">
+  <div class="w3-third">
+    Card 1
+  </div>
+</div>
+      \end{lstlisting}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \large Mobile: \textbf{1 column} \quad
+    {\color{WarmRed}$\longrightarrow$}\quad
+    Desktop ($\ge 768\text{px}$): \textbf{3 columns}
+  \end{center}
 \end{frame}
 
-% ---------- 10. Task 2 ----------
-\begin{frame}{Task 2 -- Santa Claus website}
-  \begin{itemize}
-    \item 3 styled W3.CSS buttons, each starts a different song
-    \item Animated GIFs made in GIMP (layers): tree, Santa with reindeer
-    \item Image Map with \texttt{<map>} and \texttt{<area>}
-  \end{itemize}
+% 8. Practical Application - Part 1 (Tailwind & Bootstrap)
+\begin{frame}{Project implementation: Tailwind \& Bootstrap}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Main Hub (Tailwind CSS)}
+        \begin{itemize}
+          \item Central navigation linking the project demos
+          \item Custom cinnamon, cream, red, and gold palette via utility classes
+          \item Responsive card grid and background audio player controls
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Holiday Postcard (Bootstrap 5 + SCSS)}
+        \begin{itemize}
+          \item Structured form \& preview layout using Bootstrap grid
+          \item Custom theme overrides compiled from SCSS
+          \item Real-time JavaScript DOM updates for sender name and greeting
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vfill
+  \centering\small \textit{Why both?} Tailwind gave full aesthetic freedom for the landing hub; Bootstrap accelerated form and card alignment.
 \end{frame}
 
-% ---------- 11. Conclusions ----------
-\begin{frame}{Conclusions}
+% 9. Practical Application - Part 2 (W3.CSS)
+\begin{frame}{Project implementation: Interactive Santa Page (W3.CSS)}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \begin{itemize}
+        \item \textbf{W3.CSS} buttons and containers switch between \textit{Santa}, \textit{Snowman}, \textit{Tree}, and \textit{Map} views
+        \item Each animated scene triggers a synchronized holiday audio track
+        \item Interactive image map with clickable regions (house, tree, moon, sleigh)
+        \item Custom GIF animations created in \textbf{GIMP} (with \texttt{.xcf} source files)
+      \end{itemize}
+    \column{0.38\textwidth}
+      \begin{block}{Interaction Flow}
+        \centering
+        Select scene button\\[4pt]
+        {\color{WarmRed}$\downarrow$}\\[4pt]
+        Display GIMP GIF\\[4pt]
+        {\color{WarmRed}$\downarrow$}\\[4pt]
+        Play matching song
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% 10. Conclusion
+\begin{frame}{Takeaways}
   \begin{itemize}
-    \item \textbf{W3.CSS} -- quick, simple prototypes
-    \item \textbf{Bootstrap} -- standardized apps, many components
-    \item \textbf{Tailwind} -- modern, custom designs
+    \item \textbf{Tailwind CSS} excels when bespoke styling and fine-grained control outweigh HTML verbosity.
+    \item \textbf{Bootstrap 5} remains ideal for rapid, standardized layouts and component-heavy pages.
+    \item \textbf{W3.CSS} offers the fastest setup for lightweight interactive pages without build overhead.
   \end{itemize}
-  \vspace{1cm}
-  \centering \Large Thank you! Questions?
+  \vfill
+  \begin{center}
+    {\Large\color{Cinnamon}\textbf{Thank you!}}\\[3mm]
+    {\large Questions \& Live Demo}
+  \end{center}
 \end{frame}
 
 \end{document}
