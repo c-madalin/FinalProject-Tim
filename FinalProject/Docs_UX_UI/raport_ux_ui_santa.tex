@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\title{UX/UI Report -- Santa Claus Interactive Website\\
+\large Multimedia Interaction Technologies -- Group 9}
+\author{M\u{a}d\u{a}lin Cazan, Alex Florea, Costin Ghiujan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose and structure}
+The Santa Claus page is an interactive holiday-themed experience. Visitors can
+choose among three animated GIF scenes, each with its own music, or open a
+village illustration with clickable image-map areas.
+
+\begin{itemize}
+  \item \texttt{santa.html} -- scene controls, animated images, audio playback,
+        and the village image map
+  \item \texttt{img/santa.gif}, \texttt{img/snowman.gif}, \texttt{img/tree.gif}
+        -- the three animated scenes
+  \item \texttt{img/santa\_map.gif} -- village illustration used by the image map
+  \item \texttt{audio/song1.mp3}, \texttt{audio/song2.mp3},
+        \texttt{audio/song3.mp3} -- music for the Santa, Snowman, and Christmas
+        Tree scenes, respectively
+\end{itemize}
+
+\section{UI analysis}
+
+\subsection{Color palette}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Color & HEX & Use \\
+  \midrule
+  Midnight blue & \texttt{\#1B2A49} & Page background \\
+  Cinnamon brown & \texttt{\#7B3F00} & Header gradient \\
+  Red & \texttt{\#C0392B} & Header gradient and W3.CSS accents \\
+  Gold & \texttt{\#F5C542} & Image-map feedback text \\
+  \bottomrule
+\end{tabular}
+
+Scene controls use distinct W3.CSS button colors to make each choice easy to
+identify.
+
+\subsection{Typography and imagery}
+The page uses W3.CSS default typography, with heading sizes adjusted for small
+screens. Images have descriptive alternative text, rounded corners, and a
+subtle shadow to distinguish them from the dark background.
+
+\subsection{Layout}
+\begin{itemize}
+  \item Centered header with page title, short instructions, and a link back to
+        Cinnamon Corner
+  \item Centered, wrapping controls for Santa, Snowman, Christmas Tree, the
+        village map, and stopping music
+  \item A single scene panel is shown at a time; the selected image is centered
+        and scales to fit the available width
+  \item The village image map provides clickable areas for the house, tree,
+        moon, and sleigh
+\end{itemize}
+
+\section{UX analysis}
+\begin{itemize}
+  \item \textbf{Interaction:} choosing a GIF scene displays that image and plays
+        its corresponding song. Choosing another scene switches both. The map
+        button displays the village and pauses any playing song.
+  \item \textbf{Audio control:} music starts in response to a button click; a
+        separate Stop music button pauses playback.
+  \item \textbf{Responsive design:} scene controls wrap on smaller screens and
+        become two columns on narrow displays. Images resize to fit the page,
+        and image-map coordinates scale with the image.
+  \item \textbf{Feedback:} clicking a map area updates a message identifying the
+        selected village feature.
+  \item \textbf{Accessibility:} controls have descriptive labels, images have
+        alternative text, and map areas have labels and text feedback.
+  \item \textbf{Navigation:} a Back to Cinnamon Corner link opens the main site
+        in a new tab.
+\end{itemize}
+
+\section{Individual contributions}
+\begin{tabular}{@{}lp{9cm}@{}}
+  \toprule
+  Member & Contribution \\
+  \midrule
+  M\u{a}d\u{a}lin & Scene controls, audio playback logic \\
+  Alex Florea & Village image map and clickable area interactions \\
+  Costin Ghiujan & Santa, Snowman, and Christmas Tree images and animations \\
+  \bottomrule
+\end{tabular}
+
+\end{document}
