@@ -43,7 +43,24 @@
         </div>
       </div>
     </div>
+
+    <section class="w3-margin-top" aria-labelledby="picture-title">
+      <h2 id="picture-title">Responsive image switching</h2>
+      <p>The image changes for narrow and medium screens; the default image is the fallback.</p>
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/examples/work/images/fern-the-fox.jpg">
+        <source media="(max-width: 1000px)" srcset="images/examples/work/images/rainbow-stacker.jpg">
+        <img class="w3-image w3-round w3-card-4" style="width: 100%;" src="images/examples/work/images/hero-playroom.jpg" alt="Children's colorful playroom">
+      </picture>
+    </section>
+
+    <section class="w3-margin-top" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Responsive image gallery</h2>
+      <p>A few more example images, arranged in a responsive grid.</p>
+      <div data-image-gallery data-framework="w3css"></div>
+    </section>
   </main>
 
+  <script src="image-gallery.js" defer></script>
 </body>
 </html>

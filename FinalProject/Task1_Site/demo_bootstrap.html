@@ -57,7 +57,24 @@
         </div>
       </div>
     </div>
+
+    <section class="mt-5" aria-labelledby="picture-title">
+      <h2 id="picture-title" class="h3">Responsive image switching</h2>
+      <p class="text-muted">The image changes for narrow and medium screens; the default image is the fallback.</p>
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/examples/work/images/fern-the-fox.jpg">
+        <source media="(max-width: 1000px)" srcset="images/examples/work/images/rainbow-stacker.jpg">
+        <img class="img-fluid w-100 rounded shadow" src="images/examples/work/images/hero-playroom.jpg" alt="Children's colorful playroom">
+      </picture>
+    </section>
+
+    <section class="mt-5" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="h3">Responsive image gallery</h2>
+      <p class="text-muted">A few more example images, arranged in a responsive grid.</p>
+      <div data-image-gallery data-framework="bootstrap"></div>
+    </section>
   </main>
 
+  <script src="image-gallery.js" defer></script>
 </body>
 </html>
