@@ -1,0 +1,35 @@
+.cinnamon-theme {
+  --bs-primary: #7b3f00;
+  --bs-primary-rgb: 123, 63, 0;
+  --bs-success: #a2682f;
+  --bs-success-rgb: 162, 104, 47;
+  --bs-danger: #c0392b;
+  --bs-danger-rgb: 192, 57, 43;
+  --bs-warning: #d4a017;
+  --bs-warning-rgb: 212, 160, 23;
+  --bs-light: #fdf3e7;
+  --bs-light-rgb: 253, 243, 231;
+}
+
+.cinnamon-theme .btn-danger {
+  --bs-btn-bg: #c0392b;
+  --bs-btn-border-color: #c0392b;
+  --bs-btn-hover-bg: #a93226;
+  --bs-btn-hover-border-color: #a93226;
+  --bs-btn-active-bg: #922b21;
+  --bs-btn-active-border-color: #922b21;
+}
+
+.gallery-image {
+  transition: filter 180ms ease;
+}
+
+.gallery-image:hover {
+  filter: brightness(0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-image {
+    transition: none;
+  }
+}

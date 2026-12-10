@@ -30,11 +30,9 @@
 
   imagePaths.forEach(function (path) {
     var fileName = path.split("/").pop();
-    var groupName = path.split("/")[0];
     var column = document.createElement("div");
     var figure = document.createElement("figure");
     var image = document.createElement("img");
-    var caption = document.createElement("figcaption");
 
     column.className = columnClasses[framework];
     figure.className = framework === "tailwind"
@@ -49,21 +47,16 @@
     image.style.width = "100%";
     image.style.height = "12rem";
     image.style.objectFit = "contain";
-    caption.textContent = groupName + " / " + fileName;
 
     if (framework === "tailwind") {
-      image.className = "w-full rounded object-contain";
-      caption.className = "mt-2 text-sm text-gray-600";
+      image.className = "gallery-image w-full rounded object-contain";
     } else if (framework === "bootstrap") {
-      image.className = "card-img-top img-fluid";
-      caption.className = "card-body small text-center text-muted";
+      image.className = "gallery-image card-img-top img-fluid";
     } else {
-      image.className = "w3-image";
-      caption.className = "w3-small w3-center w3-padding";
+      image.className = "gallery-image w3-image";
     }
 
     figure.appendChild(image);
-    figure.appendChild(caption);
     column.appendChild(figure);
     gallery.appendChild(column);
   });
