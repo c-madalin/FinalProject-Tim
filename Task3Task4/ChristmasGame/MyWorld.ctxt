@@ -1,0 +1,19 @@
+#BlueJ class context
+comment0.target=MyWorld
+comment0.text=\r\n\ Main\ game\ world\ managing\ the\ 3\ Christmas\ levels,\ score,\ lives,\ and\ win/loss\ states.\r\n
+comment1.params=
+comment1.target=MyWorld()
+comment1.text=\r\n\ Constructor\ for\ MyWorld\:\ initializes\ the\ 600x400\ world\ and\ starts\ Level\ 1.\r\n
+comment2.params=newLevel
+comment2.target=void\ setupLevel(int)
+comment2.text=\r\n\ Clears\ previous\ objects\ and\ spawns\ actors\ according\ to\ the\ current\ level.\r\n
+comment3.params=
+comment3.target=void\ updateHUD()
+comment3.text=\r\n\ Updates\ the\ top\ status\ bar\ showing\ Level,\ Score,\ and\ Lives.\r\n
+comment4.params=points
+comment4.target=void\ addScore(int)
+comment4.text=\r\n\ Increases\ the\ player's\ score\ and\ advances\ to\ the\ next\ level\ at\ 5\ and\ 10\ points.\r\n
+comment5.params=
+comment5.target=void\ loseLife()
+comment5.text=\r\n\ Decreases\ lives\ when\ Santa\ hits\ an\ obstacle;\ ends\ the\ game\ at\ 0\ lives.\r\n
+numComments=6

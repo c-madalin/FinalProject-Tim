@@ -1,0 +1,16 @@
+#BlueJ class context
+comment0.target=Santa
+comment0.text=\r\n\ The\ player\ character\ (Santa)\ controlled\ using\ keyboard\ arrows\ or\ WASD.\r\n\ Collects\ gifts\ to\ advance\ through\ the\ 3\ levels\ and\ avoids\ hazards.\r\n
+comment1.params=
+comment1.target=Santa()
+comment1.text=\r\n\ Scales\ Santa's\ image\ to\ fit\ the\ game\ world\ nicely.\r\n
+comment2.params=
+comment2.target=void\ act()
+comment2.text=\r\n\ Main\ act\ loop\:\ handles\ movement,\ collisions,\ and\ invulnerability\ cooldown.\r\n
+comment3.params=
+comment3.target=void\ handleMovement()
+comment3.text=\r\n\ Moves\ Santa\ up,\ down,\ left,\ or\ right\ based\ on\ arrow\ keys\ or\ WASD.\r\n
+comment4.params=
+comment4.target=void\ checkCollisions()
+comment4.text=\r\n\ Checks\ if\ Santa\ touches\ a\ Gift\ (adds\ score)\ or\ an\ obstacle\ (loses\ a\ life).\r\n
+numComments=5

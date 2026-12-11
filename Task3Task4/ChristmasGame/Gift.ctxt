@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Gift
+comment0.text=\r\n\ Collectible\ Christmas\ gift\ that\ moves\ horizontally\ from\ right\ to\ left.\r\n\ Speed\ increases\ based\ on\ the\ current\ level.\r\n
+comment1.params=level
+comment1.target=Gift(int)
+comment1.text=\r\n\ Sets\ the\ gift\ speed\ depending\ on\ the\ level.\r\n
+comment2.params=
+comment2.target=void\ act()
+comment2.text=\r\n\ Moves\ left\ across\ the\ screen\ and\ respawns\ on\ the\ right\ when\ reaching\ the\ edge.\r\n
+numComments=3

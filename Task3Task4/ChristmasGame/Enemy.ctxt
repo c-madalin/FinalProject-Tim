@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=Enemy
+comment0.text=\r\n\ Holiday\ enemy\ hazard\ that\ picks\ random\ target\ coordinates\ on\ the\ screen\r\n\ and\ moves\ toward\ them\ continuously.\r\n
+comment1.params=level
+comment1.target=Enemy(int)
+comment1.text=\r\n\ Sets\ movement\ speed\ based\ on\ the\ current\ level\ and\ scales\ the\ sprite.\r\n
+comment2.params=
+comment2.target=void\ act()
+comment2.text=\r\n\ Picks\ a\ random\ destination\ point\ and\ moves\ toward\ it.\r\n\ Once\ reached,\ selects\ a\ new\ random\ destination.\r\n
+comment3.params=
+comment3.target=void\ pickNewTarget()
+comment3.text=\r\n\ Generates\ random\ (X,\ Y)\ coordinates\ inside\ the\ visible\ world\ boundaries.\r\n
+numComments=4

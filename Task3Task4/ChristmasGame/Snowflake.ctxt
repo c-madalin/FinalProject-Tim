@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Snowflake
+comment0.text=\r\n\ Spinning\ snowflake\ hazard\ that\ rotates\ continuously\ while\ falling\ down.\r\n
+comment1.params=level
+comment1.target=Snowflake(int)
+comment1.text=\r\n\ Initializes\ falling\ and\ rotation\ speeds\ based\ on\ the\ current\ level.\r\n
+comment2.params=
+comment2.target=void\ act()
+comment2.text=\r\n\ Spins\ continuously\ and\ moves\ downward;\ resets\ at\ the\ top\ when\ reaching\ the\ bottom.\r\n
+numComments=3
